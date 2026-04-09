@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Object Pronouns</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0d9488;
+    --teal-dark: #0f766e;
+    --teal-light: #ccfbf1;
+    --teal-mid: #5eead4;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --orange: #ea580c;
+    --orange-light: #ffedd5;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --yellow: #ca8a04;
+    --yellow-light: #fef9c3;
+    --blue: #2563eb;
+    --blue-light: #dbeafe;
+    --gray: #4b5563;
+    --gray-light: #f3f4f6;
+    --border: #e5e7eb;
+    --text: #111827;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #ffffff;
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #134e4a 0%, #0d9488 55%, #14b8a6 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 24px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 340px; height: 340px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 5px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: #99f6e4; }
+  .hero p {
+    font-size: 18px;
+    opacity: 0.9;
+    max-width: 580px;
+    margin: 0 auto 28px;
+  }
+  .hero-emoji {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 16px;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* NAV */
+  .nav-bar {
+    background: white;
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 24px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    padding: 14px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--gray);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    color: var(--teal);
+    border-bottom-color: var(--teal);
+  }
+
+  /* SECTIONS */
+  .section {
+    display: none;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    animation: fadeIn 0.35s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+  /* HEADINGS */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .section-title span { color: var(--teal); }
+  .section-sub {
+    font-size: 17px;
+    color: var(--gray);
+    margin-bottom: 40px;
+    border-left: 4px solid var(--teal);
+    padding-left: 14px;
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.07); transform: translateY(-2px); }
+  .card-teal  { border-left: 6px solid var(--teal);   background: var(--teal-light); }
+  .card-green { border-left: 6px solid var(--green);  background: var(--green-light); }
+  .card-orange{ border-left: 6px solid var(--orange); background: var(--orange-light); }
+  .card-purple{ border-left: 6px solid var(--purple); background: var(--purple-light); }
+  .card-yellow{ border-left: 6px solid var(--yellow); background: var(--yellow-light); }
+  .card-blue  { border-left: 6px solid var(--blue);   background: var(--blue-light); }
+
+  /* PRONOUN TABLE — BIG VISUAL */
+  .pronoun-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+  }
+  .pronoun-tile {
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .pronoun-tile:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,0.1); }
+  .pronoun-tile .subj {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin-bottom: 6px;
+  }
+  .pronoun-tile .arrow { font-size: 18px; margin: 4px 0; }
+  .pronoun-tile .obj {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .pronoun-tile .label { font-size: 12px; margin-top: 6px; opacity: 0.7; font-weight: 700; }
+
+  .pt-1  { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+  .pt-2  { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+  .pt-3m { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+  .pt-3f { background: #fdf4ff; border-color: #d8b4fe; color: #6b21a8; }
+  .pt-3n { background: #f0fdf4; border-color: #86efac; color: #14532d; }
+  .pt-w  { background: #f0fdfa; border-color: var(--teal-mid); color: var(--teal-dark); }
+  .pt-t  { background: #fefce8; border-color: #fde047; color: #713f12; }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: #134e4a;
+    color: white;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 24px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .formula-box::before {
+    content: 'PATTERN';
+    position: absolute;
+    top: 8px; right: 14px;
+    font-size: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0.35;
+    text-transform: uppercase;
+  }
+  .formula-box .subj-c { color: #fbbf24; }
+  .formula-box .verb-c { color: #86efac; }
+  .formula-box .obj-c  { color: #99f6e4; }
+  .formula-box .sep { color: rgba(255,255,255,0.35); margin: 0 8px; }
+
+  /* EXAMPLE SENTENCE */
+  .example {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 16px;
+    transition: border-color 0.2s;
+  }
+  .example:hover { border-color: var(--teal); }
+  .example-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .example strong { color: var(--teal-dark); }
+  .example .swap-tag {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .example .trans {
+    display: block;
+    color: var(--gray);
+    font-size: 14px;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* COMPARE TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    font-size: 15px;
+  }
+  th {
+    background: var(--teal);
+    color: white;
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--gray-light); }
+
+  /* CHIPS */
+  .chip-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .chip {
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    border: 1.5px solid var(--teal-mid);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: default;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chip:hover { background: var(--teal); color: white; transform: scale(1.07); }
+  .chip .chip-arrow { font-size: 12px; opacity: 0.7; }
+
+  /* RULE BOX */
+  .rule-box {
+    background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+    border: 2px solid #99f6e4;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .rule-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    font-weight: 900;
+    font-size: 16px;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .rule-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+  .rule-row:last-child { margin-bottom: 0; }
+
+  /* POSITION BOX */
+  .position-demo {
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    font-size: 16px;
+  }
+  .position-demo .sent {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .pos-subj  { background: #fef9c3; border-left: 4px solid #ca8a04; }
+  .pos-verb  { background: #dcfce7; border-left: 4px solid var(--green); }
+  .pos-obj   { background: var(--teal-light); border-left: 4px solid var(--teal); }
+  .pos-label { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; opacity: 0.6; }
+
+  /* INFO STRIP */
+  .info-strip {
+    background: var(--yellow-light);
+    border: 2px solid #fde68a;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .info-strip .icon { font-size: 22px; flex-shrink: 0; }
+
+  .info-strip-teal {
+    background: var(--teal-light);
+    border: 2px solid var(--teal-mid);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* EXERCISES */
+  .exercise-card {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .exercise-card h4 {
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--teal-dark);
+    margin-bottom: 6px;
+  }
+  .exercise-card .ex-instr {
+    color: var(--gray);
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .ex-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .ex-num {
+    width: 26px; height: 26px;
+    background: var(--gray-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--gray);
+    flex-shrink: 0;
+  }
+  input[type="text"].ex-input {
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    width: 100px;
+    outline: none;
+    transition: border-color 0.2s;
+    color: var(--text);
+    text-align: center;
+  }
+  input[type="text"].ex-input:focus { border-color: var(--teal); }
+  input[type="text"].ex-input.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  input[type="text"].ex-input.wrong   { border-color: var(--red);   background: var(--red-light);   color: var(--red); }
+
+  .check-btn {
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+  .check-btn:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+  .feedback-row {
+    font-size: 14px;
+    margin-top: 2px;
+    padding: 4px 0 4px 36px;
+    min-height: 20px;
+  }
+  .feedback-ok { color: var(--green); font-weight: 700; }
+  .feedback-no { color: var(--red);   font-weight: 700; }
+
+  /* WORD ORDER */
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px;
+    background: var(--gray-light);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    min-height: 56px;
+  }
+  .word-tile {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .word-tile:hover { border-color: var(--teal); color: var(--teal); transform: scale(1.05); }
+  .word-tile.used  { opacity: 0.3; pointer-events: none; }
+
+  /* CHOOSE OPTIONS */
+  .choose-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .opt-btn {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .opt-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .opt-btn.sel-correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .opt-btn.sel-wrong   { border-color: var(--red);   background: var(--red-light);   color: var(--red); }
+
+  /* TEST */
+  .test-q {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    transition: border-color 0.2s;
+  }
+  .test-q.answered-correct { border-color: var(--green); }
+  .test-q.answered-wrong   { border-color: var(--red); }
+  .test-q-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 900;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .test-q-text {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .test-opts { display: flex; flex-direction: column; gap: 8px; }
+  .test-opt {
+    background: var(--gray-light);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .test-opt:hover:not(:disabled) { border-color: var(--teal); background: var(--teal-light); }
+  .test-opt.correct { background: var(--green-light); border-color: var(--green); color: var(--green); font-weight: 800; }
+  .test-opt.wrong   { background: var(--red-light);   border-color: var(--red);   color: var(--red); }
+  .test-opt:disabled { cursor: default; }
+
+  /* PROGRESS BAR */
+  .progress-container {
+    background: var(--gray-light);
+    border-radius: 20px;
+    height: 8px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), #06b6d4);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+
+  /* RESULTS */
+  .results-box {
+    text-align: center;
+    padding: 48px 24px;
+    border-radius: 20px;
+    margin-top: 32px;
+  }
+  .score-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Playfair Display', serif;
+    border: 6px solid;
+  }
+  .score-circle .num   { font-size: 48px; font-weight: 900; line-height: 1; }
+  .score-circle .denom { font-size: 20px; opacity: 0.7; }
+  .score-msg  { font-size: 24px; font-weight: 900; margin-bottom: 8px; }
+  .score-sub  { font-size: 16px; color: var(--gray); margin-bottom: 28px; }
+  .results-btn {
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 36px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .results-btn:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(13,148,136,0.3); }
+
+  /* CTA */
+  .cta-box {
+    background: linear-gradient(135deg, #134e4a, #0d9488);
+    color: white;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .cta-box h3 { color: white; font-size: 22px; margin-bottom: 8px; }
+  .cta-box p  { opacity: 0.9; margin-bottom: 20px; }
+  .cta-box button {
+    background: white;
+    color: var(--teal-dark);
+    border: none;
+    padding: 12px 32px;
+    border-radius: 30px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cta-box button:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal-light), transparent);
+    margin: 36px 0;
+  }
+
+  .hl-teal   { color: var(--teal-dark); font-weight: 800; }
+  .hl-green  { color: var(--green);     font-weight: 800; }
+  .hl-orange { color: var(--orange);    font-weight: 800; }
+  .hl-red    { color: var(--red);       font-weight: 800; }
+  .hl-purple { color: var(--purple);    font-weight: 800; }
+
+  /* SENTENCE HIGHLIGHT DEMO */
+  .sent-demo {
+    font-size: 20px;
+    font-weight: 800;
+    padding: 16px 20px;
+    background: var(--gray-light);
+    border-radius: 10px;
+    margin: 10px 0;
+    line-height: 1.8;
+  }
+  .tag-s { background: #fde68a; padding: 2px 8px; border-radius: 4px; font-size: 13px; font-weight: 900; color: #92400e; margin: 0 2px; }
+  .tag-v { background: #bbf7d0; padding: 2px 8px; border-radius: 4px; font-size: 13px; font-weight: 900; color: #14532d; margin: 0 2px; }
+  .tag-o { background: var(--teal-light); padding: 2px 8px; border-radius: 4px; font-size: 13px; font-weight: 900; color: var(--teal-dark); margin: 0 2px; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width:600px) {
+    .hero h1 { font-size: 28px; }
+    .section-title { font-size: 26px; }
+    .formula-box { font-size: 14px; }
+    .pronoun-grid { grid-template-columns: repeat(2, 1fr); }
+    .pronoun-tile .obj { font-size: 24px; }
+    input[type="text"].ex-input { width: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-emoji">🔄</span>
+  <div class="hero-tag">English Grammar</div>
+  <h1>Object <span>Pronouns</span></h1>
+  <p>Stop repeating names! Learn how to use <strong>me, you, him, her, it, us</strong> and <strong>them</strong> like a native speaker.</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <button class="nav-btn active" onclick="showSection('what')">📖 What is it?</button>
+  <button class="nav-btn" onclick="showSection('how')">🔧 How to use it</button>
+  <button class="nav-btn" onclick="showSection('when')">⏰ When to use it</button>
+  <button class="nav-btn" onclick="showSection('examples')">💬 Examples</button>
+  <button class="nav-btn" onclick="showSection('exercises')">✏️ Exercises</button>
+  <button class="nav-btn" onclick="showSection('test')">🎯 Final Test</button>
+</nav>
+
+<!-- ========================= SECTION 1: WHAT ========================= -->
+<div class="section active" id="what">
+
+  <div class="section-title">What are <span>Object Pronouns</span>?</div>
+  <p class="section-sub">Small words we use to <strong>replace nouns</strong> and avoid repeating the same name or thing over and over.</p>
+
+  <div class="card card-teal reveal">
+    <h3>🧠 Think of it this way...</h3>
+    <p>Imagine you're telling a story about your friend Carlos. Would you say his name in <em>every single sentence</em>?</p>
+    <br>
+    <div class="example"><span class="example-icon">😩</span><div><span style="color:var(--red);text-decoration:line-through;">I called Carlos. I invited Carlos to the party. Carlos was happy. I gave Carlos a gift. Carlos thanked me.</span><span class="trans">→ Repeating "Carlos" sounds strange and boring!</span></div></div>
+    <div class="example"><span class="example-icon">😊</span><div><strong>I called Carlos. I invited him to the party. He was happy. I gave him a gift. He thanked me.</strong><span class="trans">→ "him" replaces "Carlos" — much better!</span></div></div>
+    <br>
+    <p>Those words — <strong class="hl-teal">me, you, him, her, it, us, them</strong> — are <strong>Object Pronouns</strong>.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>📊 The Complete Object Pronoun Chart</h3>
+  <p style="color:var(--gray);margin-bottom:16px;font-size:15px;">Every subject pronoun has a matching object pronoun. Learn these pairs!</p>
+
+  <div class="pronoun-grid reveal">
+    <div class="pronoun-tile pt-1">
+      <div class="subj">Subject</div>
+      <div style="font-size:22px;font-weight:900;">I</div>
+      <div class="arrow">↓</div>
+      <div class="subj">Object</div>
+      <div class="obj">me</div>
+      <div class="label">1st person singular</div>
+    </div>
+    <div class="pronoun-tile pt-2">
+      <div class="subj">Subject</div>
+      <div style="font-size:22px;font-weight:900;">you</div>
+      <div class="arrow">↓</div>
+      <div class="subj">Object</div>
+      <div class="obj">you</div>
+      <div class="label">2nd person (same!)</div>
+    </div>
+    <div class="pronoun-tile pt-3m">
+      <div class="subj">Subject</div>
+      <div style="font-size:22px;font-weight:900;">he</div>
+      <div class="arrow">↓</div>
+      <div class="subj">Object</div>
+      <div class="obj">him</div>
+      <div class="label">3rd person male</div>
+    </div>
+    <div class="pronoun-tile pt-3f">
+      <div class="subj">Subject</div>
+      <div style="font-size:22px;font-weight:900;">she</div>
+      <div class="arrow">↓</div>
+      <div class="subj">Object</div>
+      <div class="obj">her</div>
+      <div class="label">3rd person female</div>
+    </div>
+    <div class="pronoun-tile pt-3n">
+      <div class="subj">Subject</div>
+      <div style="font-size:22px;font-weight:900;">it</div>
+      <div class="arrow">↓</div>
+      <div class="subj">Object</div>
+      <div class="obj">it</div>
+      <div class="label">3rd person thing/animal</div>
+    </div>
+    <div class="pronoun-tile pt-w">
+      <div class="subj">Subject</div>
+      <div style="font-size:22px;font-weight:900;">we</div>
+      <div class="arrow">↓</div>
+      <div class="subj">Object</div>
+      <div class="obj">us</div>
+      <div class="label">1st person plural</div>
+    </div>
+    <div class="pronoun-tile pt-t">
+      <div class="subj">Subject</div>
+      <div style="font-size:22px;font-weight:900;">they</div>
+      <div class="arrow">↓</div>
+      <div class="subj">Object</div>
+      <div class="obj">them</div>
+      <div class="label">3rd person plural</div>
+    </div>
+  </div>
+
+  <div class="info-strip reveal">
+    <span class="icon">💡</span>
+    <span><strong>Notice:</strong> "you" and "it" are the same for both subject and object! Those are easy — they never change.</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>🔍 What's the difference? Subject vs. Object</h3>
+  <table class="reveal">
+    <thead><tr><th>Subject Pronoun</th><th>What it does</th><th>Object Pronoun</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>I</strong></td><td>Does the action</td><td><strong>me</strong></td><td>Receives the action</td></tr>
+      <tr><td><strong>He</strong></td><td>Does the action</td><td><strong>him</strong></td><td>Receives the action</td></tr>
+      <tr><td><strong>She</strong></td><td>Does the action</td><td><strong>her</strong></td><td>Receives the action</td></tr>
+      <tr><td><strong>We</strong></td><td>Does the action</td><td><strong>us</strong></td><td>Receives the action</td></tr>
+      <tr><td><strong>They</strong></td><td>Does the action</td><td><strong>them</strong></td><td>Receives the action</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card card-yellow reveal">
+    <h3>📌 Easy Way to Remember</h3>
+    <p><strong>Subject pronouns</strong> come <em>before</em> the verb — they do the action.<br>
+    <strong>Object pronouns</strong> come <em>after</em> the verb (or after a preposition) — they receive the action.</p>
+    <br>
+    <div class="sent-demo">
+      <span class="tag-s">She</span> loves <span class="tag-o">him</span>.
+    </div>
+    <p style="color:var(--gray);font-size:14px;margin-top:8px;">
+      <span class="tag-s" style="display:inline">She</span> = subject (doing the loving) &nbsp;|&nbsp; <span class="tag-o" style="display:inline">him</span> = object (receiving the love)
+    </p>
+  </div>
+
+  <div class="cta-box">
+    <h3>Ready to learn HOW to use them?</h3>
+    <p>Let's see where exactly object pronouns go in a sentence!</p>
+    <button onclick="showSection('how')">Next: How to use them →</button>
+  </div>
+</div>
+
+<!-- ========================= SECTION 2: HOW ========================= -->
+<div class="section" id="how">
+
+  <div class="section-title">How to <span>Use Them</span></div>
+  <p class="section-sub">Object pronouns always go <strong>after</strong> the verb or <strong>after</strong> a preposition. Never before!</p>
+
+  <h3>📐 The Pattern</h3>
+  <div class="formula-box reveal">
+    <span class="subj-c">Subject</span>
+    <span class="sep">+</span>
+    <span class="verb-c">Verb</span>
+    <span class="sep">+</span>
+    <span class="obj-c">Object Pronoun</span>
+    <span style="color:rgba(255,255,255,0.5);margin:0 12px;">|</span>
+    <span style="color:rgba(255,255,255,0.6);">Preposition</span>
+    <span class="sep">+</span>
+    <span class="obj-c">Object Pronoun</span>
+  </div>
+
+  <div class="rule-box reveal">
+    <div class="rule-row">
+      <span class="rule-num">1</span>
+      <div>
+        <strong>After action verbs</strong><br>
+        <span style="color:var(--gray)">I love <strong class="hl-teal">her</strong>. &nbsp;|&nbsp; She called <strong class="hl-teal">him</strong>. &nbsp;|&nbsp; They invited <strong class="hl-teal">us</strong>.</span>
+      </div>
+    </div>
+    <div class="rule-row">
+      <span class="rule-num">2</span>
+      <div>
+        <strong>After prepositions</strong> (to, for, with, from, about, at…)<br>
+        <span style="color:var(--gray)">He gave it to <strong class="hl-teal">me</strong>. &nbsp;|&nbsp; She's talking about <strong class="hl-teal">him</strong>. &nbsp;|&nbsp; Come with <strong class="hl-teal">us</strong>!</span>
+      </div>
+    </div>
+    <div class="rule-row">
+      <span class="rule-num">3</span>
+      <div>
+        <strong>Replace a noun — same gender, same number</strong><br>
+        <span style="color:var(--gray)">Call Carlos → call <strong class="hl-teal">him</strong> &nbsp;|&nbsp; Love Maria → love <strong class="hl-teal">her</strong> &nbsp;|&nbsp; Eat the pizza → eat <strong class="hl-teal">it</strong> &nbsp;|&nbsp; See my parents → see <strong class="hl-teal">them</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>🔄 How to Replace a Noun — Step by Step</h3>
+
+  <div class="card reveal">
+    <div style="margin-bottom:12px;"><span style="background:var(--teal-light);color:var(--teal-dark);padding:3px 10px;border-radius:20px;font-size:13px;font-weight:800;">EXAMPLE 1</span></div>
+    <p><em>Original: "I see <strong>Maria</strong> every day."</em></p>
+    <br>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="padding:8px 14px;background:var(--gray-light);border-radius:8px;font-size:15px;"><span style="color:var(--teal);font-weight:800;">Step 1 — Who/what is the noun?</span> Maria = one female person</div>
+      <div style="padding:8px 14px;background:var(--gray-light);border-radius:8px;font-size:15px;"><span style="color:var(--teal);font-weight:800;">Step 2 — What object pronoun fits?</span> One female → <strong class="hl-teal">her</strong></div>
+      <div style="padding:8px 14px;background:var(--gray-light);border-radius:8px;font-size:15px;"><span style="color:var(--teal);font-weight:800;">Step 3 — Replace it:</span> "I see <strong class="hl-teal">her</strong> every day."</div>
+      <div style="padding:10px 16px;background:var(--teal-light);border-radius:8px;font-size:17px;font-weight:800;color:var(--teal-dark);">✅ I see her every day.</div>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div style="margin-bottom:12px;"><span style="background:var(--green-light);color:var(--green);padding:3px 10px;border-radius:20px;font-size:13px;font-weight:800;">EXAMPLE 2</span></div>
+    <p><em>Original: "She gave <strong>the book</strong> to <strong>Pedro and Ana</strong>."</em></p>
+    <br>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <div style="padding:8px 14px;background:var(--gray-light);border-radius:8px;font-size:15px;"><span style="color:var(--green);font-weight:800;">Noun 1 — "the book":</span> one thing → <strong class="hl-green">it</strong></div>
+      <div style="padding:8px 14px;background:var(--gray-light);border-radius:8px;font-size:15px;"><span style="color:var(--green);font-weight:800;">Noun 2 — "Pedro and Ana":</span> more than one person → <strong class="hl-green">them</strong></div>
+      <div style="padding:10px 16px;background:var(--green-light);border-radius:8px;font-size:17px;font-weight:800;color:var(--green);">✅ She gave it to them.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>⚠️ Common Mistake — Subject vs. Object</h3>
+  <div class="card card-orange reveal">
+    <p style="margin-bottom:14px;">Many students confuse subject and object pronouns. Watch out!</p>
+    <table style="margin-bottom:0;">
+      <thead><tr><th>❌ Wrong</th><th>✅ Correct</th><th>Why?</th></tr></thead>
+      <tbody>
+        <tr><td>"Give it to <strong>I</strong>."</td><td>"Give it to <strong class="hl-teal">me</strong>."</td><td>After "to" → use object pronoun</td></tr>
+        <tr><td>"<strong>Her</strong> called me."</td><td>"<strong class="hl-teal">She</strong> called me."</td><td>Before the verb → use subject pronoun</td></tr>
+        <tr><td>"I saw he."</td><td>"I saw <strong class="hl-teal">him</strong>."</td><td>After the verb → use object pronoun</td></tr>
+        <tr><td>"They invited we."</td><td>"They invited <strong class="hl-teal">us</strong>."</td><td>After the verb → use object pronoun</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-strip reveal">
+    <span class="icon">💡</span>
+    <span><strong>Quick Test:</strong> Ask yourself — <em>is this word doing the action or receiving it?</em><br>
+    Doing it → Subject pronoun (I, he, she, we, they)<br>
+    Receiving it → Object pronoun (me, him, her, us, them)</span>
+  </div>
+
+  <div class="cta-box">
+    <h3>Want to know all the situations?</h3>
+    <button onclick="showSection('when')">Next: When to use them →</button>
+  </div>
+</div>
+
+<!-- ========================= SECTION 3: WHEN ========================= -->
+<div class="section" id="when">
+
+  <div class="section-title">When to <span>Use Them</span></div>
+  <p class="section-sub">There are 4 main situations where object pronouns appear.</p>
+
+  <div class="card card-teal reveal">
+    <h3>📌 Situation 1 — After Action Verbs (Direct Object)</h3>
+    <p>Use an object pronoun when someone <strong>directly receives</strong> the action of the verb.</p>
+    <br>
+    <div class="example"><span class="example-icon">❤️</span><div><strong>I love <span class="hl-teal">her</span>.</strong><swap class="swap-tag">OBJECT</swap><span class="trans">→ "her" is who receives the love.</span></div></div>
+    <div class="example"><span class="example-icon">📞</span><div><strong>Can you call <span class="hl-teal">me</span> later?</strong><span class="trans">→ "me" is who receives the call.</span></div></div>
+    <div class="example"><span class="example-icon">👀</span><div><strong>I saw <span class="hl-teal">them</span> at the park.</strong><span class="trans">→ "them" is who was seen.</span></div></div>
+    <div class="example"><span class="example-icon">🎁</span><div><strong>She bought <span class="hl-teal">it</span> yesterday.</strong><span class="trans">→ "it" = the thing she bought.</span></div></div>
+  </div>
+
+  <div class="card card-green reveal">
+    <h3>📌 Situation 2 — After Prepositions (Indirect Object)</h3>
+    <p>Use an object pronoun after words like <strong>to, for, with, from, about, at, of, on, by…</strong></p>
+    <br>
+    <div class="example"><span class="example-icon">🎀</span><div><strong>He bought flowers for <span class="hl-teal">her</span>.</strong><span class="trans">→ After "for"</span></div></div>
+    <div class="example"><span class="example-icon">🗣️</span><div><strong>She's talking about <span class="hl-teal">us</span>.</strong><span class="trans">→ After "about"</span></div></div>
+    <div class="example"><span class="example-icon">🚶</span><div><strong>Come with <span class="hl-teal">me</span>!</strong><span class="trans">→ After "with"</span></div></div>
+    <div class="example"><span class="example-icon">📩</span><div><strong>This message is from <span class="hl-teal">him</span>.</strong><span class="trans">→ After "from"</span></div></div>
+  </div>
+
+  <div class="card card-blue reveal">
+    <h3>📌 Situation 3 — To Avoid Repeating a Noun</h3>
+    <p>When you've already mentioned someone or something, use an object pronoun instead of saying the name again.</p>
+    <br>
+    <div class="example"><span class="example-icon">🔁</span><div><strong>I know <span style="color:var(--red)">David</span>. I see <span class="hl-teal">him</span> every Monday.</strong><span class="trans">→ "him" = David. No need to repeat.</span></div></div>
+    <div class="example"><span class="example-icon">🔁</span><div><strong>She has a dog. She loves <span class="hl-teal">it</span>.</strong><span class="trans">→ "it" = the dog.</span></div></div>
+    <div class="example"><span class="example-icon">🔁</span><div><strong>My parents are here. I'm so happy to see <span class="hl-teal">them</span>.</strong><span class="trans">→ "them" = my parents.</span></div></div>
+  </div>
+
+  <div class="card card-purple reveal">
+    <h3>📌 Situation 4 — After the Verb "BE"</h3>
+    <p>In casual English, object pronouns are used after the verb "be" in short answers and everyday speech.</p>
+    <br>
+    <div class="example"><span class="example-icon">🚪</span><div><strong>"Who's there?" — "It's <span class="hl-teal">me</span>!"</strong><span class="trans">→ Very common in spoken English.</span></div></div>
+    <div class="example"><span class="example-icon">🙋</span><div><strong>"Who did that?" — "It was <span class="hl-teal">him</span>!"</strong><span class="trans">→ Natural in everyday conversation.</span></div></div>
+    <div class="example"><span class="example-icon">📸</span><div><strong>"Who is in the photo?" — "That's <span class="hl-teal">us</span>!"</strong><span class="trans">→ Informal but totally correct.</span></div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>🔤 The 7 Object Pronouns at a Glance</h3>
+  <div class="chip-container reveal">
+    <span class="chip">I <span class="chip-arrow">→</span> me</span>
+    <span class="chip">you <span class="chip-arrow">→</span> you</span>
+    <span class="chip">he <span class="chip-arrow">→</span> him</span>
+    <span class="chip">she <span class="chip-arrow">→</span> her</span>
+    <span class="chip">it <span class="chip-arrow">→</span> it</span>
+    <span class="chip">we <span class="chip-arrow">→</span> us</span>
+    <span class="chip">they <span class="chip-arrow">→</span> them</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>⚡ Prepositions that take Object Pronouns</h3>
+  <div class="chip-container reveal">
+    <span class="chip" style="background:#fff0f0;border-color:#fca5a5;color:#991b1b;">to</span>
+    <span class="chip" style="background:#fff7ed;border-color:#fdba74;color:#9a3412;">for</span>
+    <span class="chip" style="background:#eff6ff;border-color:#93c5fd;color:#1e40af;">with</span>
+    <span class="chip" style="background:#fdf4ff;border-color:#d8b4fe;color:#6b21a8;">from</span>
+    <span class="chip" style="background:#f0fdf4;border-color:#86efac;color:#14532d;">about</span>
+    <span class="chip" style="background:#fefce8;border-color:#fde047;color:#713f12;">at</span>
+    <span class="chip" style="background:#f0fdfa;border-color:var(--teal-mid);color:var(--teal-dark);">of</span>
+    <span class="chip" style="background:#fef2f2;border-color:#fca5a5;color:#991b1b;">between</span>
+    <span class="chip" style="background:#eff6ff;border-color:#93c5fd;color:#1e40af;">near</span>
+    <span class="chip" style="background:#fdf4ff;border-color:#d8b4fe;color:#6b21a8;">without</span>
+  </div>
+
+  <div class="cta-box">
+    <h3>Ready to see them in action?</h3>
+    <button onclick="showSection('examples')">Next: Real Examples →</button>
+  </div>
+</div>
+
+<!-- ========================= SECTION 4: EXAMPLES ========================= -->
+<div class="section" id="examples">
+
+  <div class="section-title">Real-Life <span>Examples</span></div>
+  <p class="section-sub">See how object pronouns are used in everyday situations.</p>
+
+  <h3>👨‍👩‍👧 Family & Friends</h3>
+  <div class="example reveal"><span class="example-icon">🤗</span><div><strong>My mom calls <span class="hl-teal">me</span> every night.</strong><span class="trans">→ me = I (the person receiving the call)</span></div></div>
+  <div class="example reveal"><span class="example-icon">🎂</span><div><strong>I made a cake for <span class="hl-teal">her</span>.</strong><span class="trans">→ her = my sister / female friend</span></div></div>
+  <div class="example reveal"><span class="example-icon">🏃</span><div><strong>Tell <span class="hl-teal">him</span> to come here!</strong><span class="trans">→ him = male person we're talking about</span></div></div>
+  <div class="example reveal"><span class="example-icon">👨‍👩‍👦</span><div><strong>We visited <span class="hl-teal">them</span> last weekend.</strong><span class="trans">→ them = our grandparents / friends</span></div></div>
+
+  <div class="divider"></div>
+
+  <h3>🏫 School & Work</h3>
+  <div class="example reveal"><span class="example-icon">📚</span><div><strong>The teacher gave <span class="hl-teal">us</span> a lot of homework.</strong><span class="trans">→ us = the class / we</span></div></div>
+  <div class="example reveal"><span class="example-icon">✏️</span><div><strong>I didn't understand the exercise. Can you explain <span class="hl-teal">it</span> again?</strong><span class="trans">→ it = the exercise (a thing)</span></div></div>
+  <div class="example reveal"><span class="example-icon">📧</span><div><strong>The boss sent <span class="hl-teal">him</span> an email.</strong><span class="trans">→ him = a male colleague</span></div></div>
+  <div class="example reveal"><span class="example-icon">🤝</span><div><strong>She helped <span class="hl-teal">me</span> with my project.</strong><span class="trans">→ me = I (received the help)</span></div></div>
+
+  <div class="divider"></div>
+
+  <h3>🛒 Shopping & Daily Life</h3>
+  <div class="example reveal"><span class="example-icon">👟</span><div><strong>I like those shoes. I'll buy <span class="hl-teal">them</span>.</strong><span class="trans">→ them = the shoes (plural thing)</span></div></div>
+  <div class="example reveal"><span class="example-icon">🐶</span><div><strong>She has a dog. She walks <span class="hl-teal">it</span> every morning.</strong><span class="trans">→ it = the dog (animal)</span></div></div>
+  <div class="example reveal"><span class="example-icon">🍕</span><div><strong>The pizza is cold. Heat <span class="hl-teal">it</span> up!</strong><span class="trans">→ it = the pizza</span></div></div>
+  <div class="example reveal"><span class="example-icon">📱</span><div><strong>My phone is broken. I need to fix <span class="hl-teal">it</span>.</strong><span class="trans">→ it = the phone</span></div></div>
+
+  <div class="divider"></div>
+
+  <h3>💬 Real Conversations</h3>
+  <div class="card card-teal reveal">
+    <h3>🗣️ Conversation 1 — Making Plans</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="padding:12px 16px;background:white;border-radius:10px;max-width:80%;"><strong>A:</strong> Did you invite Carlos to the party?</div>
+      <div style="padding:12px 16px;background:var(--teal-light);border-radius:10px;max-width:80%;margin-left:auto;text-align:right;"><strong>B:</strong> Yes! I called <strong>him</strong> yesterday. He's coming with Ana.</div>
+      <div style="padding:12px 16px;background:white;border-radius:10px;max-width:80%;"><strong>A:</strong> Great! And what about the music — did you choose it?</div>
+      <div style="padding:12px 16px;background:var(--teal-light);border-radius:10px;max-width:80%;margin-left:auto;text-align:right;"><strong>B:</strong> Not yet. Can you help <strong>me</strong> with that?</div>
+      <div style="padding:12px 16px;background:white;border-radius:10px;max-width:80%;"><strong>A:</strong> Of course! I'll send you a playlist. You'll love <strong>it</strong>!</div>
+    </div>
+  </div>
+
+  <div class="card card-green reveal">
+    <h3>🗣️ Conversation 2 — At School</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="padding:12px 16px;background:white;border-radius:10px;max-width:80%;"><strong>A:</strong> Who is your English teacher?</div>
+      <div style="padding:12px 16px;background:var(--green-light);border-radius:10px;max-width:80%;margin-left:auto;text-align:right;"><strong>B:</strong> Her name is Ms. Rivera. I really like <strong>her</strong>.</div>
+      <div style="padding:12px 16px;background:white;border-radius:10px;max-width:80%;"><strong>A:</strong> Does she give you much homework?</div>
+      <div style="padding:12px 16px;background:var(--green-light);border-radius:10px;max-width:80%;margin-left:auto;text-align:right;"><strong>B:</strong> Yes, she gives <strong>us</strong> exercises every day. But I do <strong>them</strong> with my classmates.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>✅ Quick Substitution Practice</h3>
+  <p style="color:var(--gray);margin-bottom:16px;">See how the noun is replaced with the correct object pronoun:</p>
+  <table class="reveal">
+    <thead><tr><th>Original Sentence</th><th>With Object Pronoun</th></tr></thead>
+    <tbody>
+      <tr><td>I know <strong>Pedro</strong>.</td><td>I know <strong class="hl-teal">him</strong>.</td></tr>
+      <tr><td>She loves <strong>her cat</strong>.</td><td>She loves <strong class="hl-teal">it</strong>.</td></tr>
+      <tr><td>We called <strong>Maria and Ana</strong>.</td><td>We called <strong class="hl-teal">them</strong>.</td></tr>
+      <tr><td>He helped <strong>my brother and me</strong>.</td><td>He helped <strong class="hl-teal">us</strong>.</td></tr>
+      <tr><td>Can you give this to <strong>Sofia</strong>?</td><td>Can you give this to <strong class="hl-teal">her</strong>?</td></tr>
+      <tr><td>They invited <strong>me and you</strong>.</td><td>They invited <strong class="hl-teal">us</strong>.</td></tr>
+      <tr><td>I lost <strong>my keys</strong>.</td><td>I lost <strong class="hl-teal">them</strong>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cta-box">
+    <h3>Let's practice! ✏️</h3>
+    <button onclick="showSection('exercises')">Next: Exercises →</button>
+  </div>
+</div>
+
+<!-- ========================= SECTION 5: EXERCISES ========================= -->
+<div class="section" id="exercises">
+
+  <div class="section-title">Practice <span>Exercises</span></div>
+  <p class="section-sub">Three activities to build your confidence. Check your answers as you go!</p>
+
+  <!-- EXERCISE 1: FILL IN BLANK -->
+  <div class="exercise-card reveal">
+    <h4>Exercise 1 — Fill in the correct object pronoun</h4>
+    <p class="ex-instr">Look at the noun in parentheses and write the correct object pronoun.</p>
+    <div id="ex1-items"></div>
+    <button class="check-btn" onclick="checkExercise1()">✔ Check Answers</button>
+    <div id="ex1-score" style="margin-top:12px;font-weight:800;font-size:16px;"></div>
+  </div>
+
+  <!-- EXERCISE 2: CHOOSE CORRECT -->
+  <div class="exercise-card reveal">
+    <h4>Exercise 2 — Choose the correct option</h4>
+    <p class="ex-instr">Click on the correct word to complete the sentence.</p>
+    <div id="ex2-items"></div>
+    <div id="ex2-score" style="margin-top:12px;font-weight:800;font-size:16px;"></div>
+  </div>
+
+  <!-- EXERCISE 3: WORD ORDER -->
+  <div class="exercise-card reveal">
+    <h4>Exercise 3 — Build the sentence</h4>
+    <p class="ex-instr">Click the words in the correct order to build the sentence.</p>
+    <div id="ex3-items"></div>
+  </div>
+
+  <div class="cta-box" style="margin-top:24px;">
+    <h3>Ready for the Final Test? 🎯</h3>
+    <p>15 questions to test everything you've learned!</p>
+    <button onclick="showSection('test')">Go to Final Test →</button>
+  </div>
+</div>
+
+<!-- ========================= SECTION 6: TEST ========================= -->
+<div class="section" id="test">
+
+  <div class="section-title">Final <span>Test</span></div>
+  <p class="section-sub">15 questions — read carefully and choose the best answer.</p>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="test-progress" style="width:0%"></div>
+  </div>
+
+  <div id="test-questions"></div>
+
+  <div id="test-submit-area" style="text-align:center;margin-top:32px;">
+    <button class="results-btn" onclick="submitTest()" id="submit-btn">📊 See My Results</button>
+  </div>
+
+  <div id="test-results" style="display:none;"></div>
+</div>
+
+<script>
+// ======================== NAVIGATION ========================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const ids = ['what','how','when','examples','exercises','test'];
+  document.querySelectorAll('.nav-btn')[ids.indexOf(id)].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  triggerReveal();
+  if (id === 'exercises' && !ex1Built) buildExercises();
+  if (id === 'test' && !testBuilt) buildTest();
+}
+function triggerReveal() {
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }, 80);
+}
+window.addEventListener('load', triggerReveal);
+
+// ======================== EXERCISE 1 ========================
+const ex1Data = [
+  { before: "I know Carlos. I like", noun: "Carlos (male)", answer: "him", after: "a lot." },
+  { before: "That's my sister. Can you see", noun: "my sister (female)", answer: "her", after: "?" },
+  { before: "We have a test tomorrow. The teacher told", noun: "the students (us)", answer: "us", after: "yesterday." },
+  { before: "Where are my keys? I can't find", noun: "my keys (plural thing)", answer: "them", after: "!" },
+  { before: "This book is great. I love", noun: "the book (thing)", answer: "it", after: "." },
+  { before: "Can you call", noun: "I (me)", answer: "me", after: "when you arrive?" },
+  { before: "Pedro and Ana are here. I'm happy to see", noun: "Pedro and Ana (plural)", answer: "them", after: "." },
+  { before: "My dog is sick. I need to take", noun: "the dog (animal)", answer: "it", after: "to the vet." },
+];
+
+let ex1Built = false;
+let ex3State = [];
+
+function buildExercises() {
+  ex1Built = true;
+
+  // EXERCISE 1
+  const c1 = document.getElementById('ex1-items');
+  c1.innerHTML = ex1Data.map((q, i) => `
+    <div class="ex-item" style="flex-wrap:wrap;">
+      <span class="ex-num">${i+1}</span>
+      <span style="font-size:15px;font-weight:600;">
+        ${q.before} <input type="text" class="ex-input" id="ex1-${i}" placeholder="?"> ${q.after}
+      </span>
+      <span style="font-size:13px;color:var(--gray);font-style:italic;">(${q.noun})</span>
+    </div>
+    <div class="feedback-row" id="ex1-fb-${i}"></div>
+  `).join('');
+
+  // EXERCISE 2
+  const ex2Data = [
+    { sentence: "She gave the flowers to ___ (Ana = female).", opts: ["her", "him", "them"], correct: 0, explain: "Ana is female → her" },
+    { sentence: "I can't find my phone. Have you seen ___?", opts: ["him", "it", "them"], correct: 1, explain: "A phone is a thing → it" },
+    { sentence: "My parents are calling me. I need to talk to ___.", opts: ["him", "us", "them"], correct: 2, explain: "Parents = plural people → them" },
+    { sentence: "Can you help ___ with this exercise? (I need help)", opts: ["me", "I", "my"], correct: 0, explain: "After a verb → use object pronoun 'me'" },
+    { sentence: "He's talking about ___ (you and me).", opts: ["we", "us", "our"], correct: 1, explain: "After a preposition → use object pronoun 'us'" },
+    { sentence: "That's my brother. I love ___.", opts: ["he", "his", "him"], correct: 2, explain: "Male person after a verb → him" },
+  ];
+
+  const c2 = document.getElementById('ex2-items');
+  c2.innerHTML = ex2Data.map((q, qi) => `
+    <div style="margin-bottom:20px;">
+      <p style="font-weight:700;margin-bottom:10px;">${qi+1}. ${q.sentence}</p>
+      <div class="choose-options" id="ex2-opts-${qi}">
+        ${q.opts.map((o, oi) => `
+          <button class="opt-btn" id="ex2-${qi}-${oi}" onclick="checkEx2(${qi},${oi},${q.correct},'${q.explain.replace(/'/g,"\\'")}')">
+            ${o}
+          </button>
+        `).join('')}
+      </div>
+      <div id="ex2-fb-${qi}" style="font-size:14px;margin-top:6px;min-height:20px;font-weight:700;"></div>
+    </div>
+  `).join('');
+
+  // EXERCISE 3
+  const ex3Data = [
+    { words: ["her", "I", "every", "see", "day"], answer: "I see her every day" },
+    { words: ["them", "He", "called", "yesterday"], answer: "He called them yesterday" },
+    { words: ["me", "Can", "help", "you"], answer: "Can you help me" },
+    { words: ["us", "to", "They", "talking", "are", "about"], answer: "They are talking about us" },
+    { words: ["it", "I", "love"], answer: "I love it" },
+  ];
+
+  const c3 = document.getElementById('ex3-items');
+  c3.innerHTML = ex3Data.map((q, qi) => {
+    const shuffled = [...q.words].sort(() => Math.random() - 0.5);
+    return `
+      <div style="margin-bottom:24px;padding:18px;background:var(--gray-light);border-radius:12px;">
+        <p style="font-weight:700;margin-bottom:10px;">${qi+1}. Put the words in the correct order:</p>
+        <div class="word-bank" id="ex3-bank-${qi}">
+          ${shuffled.map((w, wi) => `
+            <span class="word-tile" id="ex3-w-${qi}-${wi}" data-word="${w}" onclick="selectWord3(${qi},${wi})">
+              ${w}
+            </span>
+          `).join('')}
+        </div>
+        <div style="margin-bottom:10px;">
+          <span style="font-size:14px;font-weight:700;color:var(--gray);">Your sentence:</span>
+          <div style="margin-top:6px;min-height:36px;padding:8px 12px;background:white;border:2px solid var(--border);border-radius:8px;font-weight:700;font-size:15px;color:var(--teal-dark);" id="ex3-answer-${qi}"></div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="check-btn" style="font-size:13px;padding:8px 16px;" onclick="checkEx3(${qi},'${q.answer}')">✔ Check</button>
+          <button class="check-btn" style="background:var(--gray);font-size:13px;padding:8px 16px;" onclick="resetEx3(${qi})">↺ Reset</button>
+        </div>
+        <div id="ex3-fb-${qi}" style="margin-top:8px;font-weight:800;font-size:15px;"></div>
+      </div>
+    `;
+  }).join('');
+
+  ex3State = ex3Data.map(() => ({ selected: [] }));
+}
+
+function checkExercise1() {
+  let correct = 0;
+  ex1Data.forEach((q, i) => {
+    const input = document.getElementById(`ex1-${i}`);
+    const fb = document.getElementById(`ex1-fb-${i}`);
+    const val = input.value.trim().toLowerCase();
+    if (val === q.answer.toLowerCase()) {
+      input.classList.add('correct'); input.classList.remove('wrong');
+      fb.innerHTML = `<span class="feedback-ok">✅ Correct! "${q.answer}"</span>`;
+      correct++;
+    } else {
+      input.classList.add('wrong'); input.classList.remove('correct');
+      fb.innerHTML = `<span class="feedback-no">❌ Answer: <strong>${q.answer}</strong></span>`;
+    }
+  });
+  document.getElementById('ex1-score').innerHTML =
+    `Score: ${correct}/${ex1Data.length} ${correct === ex1Data.length ? '🎉 Perfect!' : correct >= 6 ? '👍 Great!' : '💪 Keep practicing!'}`;
+}
+
+function checkEx2(qi, oi, correct, explain) {
+  document.querySelectorAll(`#ex2-opts-${qi} .opt-btn`).forEach(o => o.disabled = true);
+  const fb = document.getElementById(`ex2-fb-${qi}`);
+  const btn = document.getElementById(`ex2-${qi}-${oi}`);
+  if (oi === correct) {
+    btn.classList.add('sel-correct');
+    fb.innerHTML = `<span class="feedback-ok">✅ Correct! ${explain}</span>`;
+  } else {
+    btn.classList.add('sel-wrong');
+    document.getElementById(`ex2-${qi}-${correct}`).classList.add('sel-correct');
+    fb.innerHTML = `<span class="feedback-no">❌ ${explain}</span>`;
+  }
+}
+
+function selectWord3(qi, wi) {
+  const tile = document.getElementById(`ex3-w-${qi}-${wi}`);
+  if (tile.classList.contains('used')) return;
+  tile.classList.add('used');
+  ex3State[qi].selected.push({ wi, word: tile.dataset.word });
+  document.getElementById(`ex3-answer-${qi}`).textContent = ex3State[qi].selected.map(s => s.word).join(' ');
+}
+
+function checkEx3(qi, correctAns) {
+  const current = ex3State[qi].selected.map(s => s.word).join(' ');
+  const fb = document.getElementById(`ex3-fb-${qi}`);
+  const ansDiv = document.getElementById(`ex3-answer-${qi}`);
+  if (current.toLowerCase() === correctAns.toLowerCase()) {
+    fb.innerHTML = `<span class="feedback-ok">✅ Perfect!</span>`;
+    ansDiv.style.borderColor = 'var(--green)'; ansDiv.style.background = 'var(--green-light)'; ansDiv.style.color = 'var(--green)';
+  } else {
+    fb.innerHTML = `<span class="feedback-no">❌ Correct: <em>${correctAns}</em></span>`;
+    ansDiv.style.borderColor = 'var(--red)'; ansDiv.style.background = 'var(--red-light)';
+  }
+}
+
+function resetEx3(qi) {
+  ex3State[qi].selected = [];
+  document.querySelectorAll(`#ex3-bank-${qi} .word-tile`).forEach(t => t.classList.remove('used'));
+  const ansDiv = document.getElementById(`ex3-answer-${qi}`);
+  ansDiv.textContent = ''; ansDiv.style.borderColor = 'var(--border)'; ansDiv.style.background = 'white'; ansDiv.style.color = 'var(--teal-dark)';
+  document.getElementById(`ex3-fb-${qi}`).innerHTML = '';
+}
+
+// ======================== TEST ========================
+const testQuestions = [
+  { q: "I called Carlos. I like ___ a lot.", opts: ["he", "him", "his"], correct: 1 },
+  { q: "She is my teacher. I respect ___.", opts: ["she", "her", "hers"], correct: 1 },
+  { q: "My parents are here. I love ___.", opts: ["they", "them", "their"], correct: 1 },
+  { q: "Can you help ___? (I need help)", opts: ["I", "my", "me"], correct: 2 },
+  { q: "That's my cat. I feed ___ every morning.", opts: ["him", "it", "them"], correct: 1 },
+  { q: "We're friends. He always talks to ___.", opts: ["we", "us", "our"], correct: 1 },
+  { q: "Choose the correct sentence:", opts: ["Her called me.", "She called me.", "Hers called me."], correct: 1 },
+  { q: "I lost my keys. I can't find ___.", opts: ["it", "them", "him"], correct: 1 },
+  { q: "He is talking about ___ (Ana = female).", opts: ["she", "her", "hers"], correct: 1 },
+  { q: "My brother is sick. Take ___ to the doctor.", opts: ["him", "he", "his"], correct: 0 },
+  { q: "Choose the correct sentence:", opts: ["Give it to I.", "Give it to me.", "Give it to my."], correct: 1 },
+  { q: "Who is at the door? — It's ___!", opts: ["I", "my", "me"], correct: 2 },
+  { q: "I have a new car. I love ___.", opts: ["it", "him", "them"], correct: 0 },
+  { q: "Where does the object pronoun go in a sentence?", opts: ["Before the verb", "After the verb or preposition", "At the beginning"], correct: 1 },
+  { q: "Which sentence is correct?", opts: ["They invited we to the party.", "They invited us to the party.", "They invited our to the party."], correct: 1 },
+];
+
+let testBuilt = false;
+let testAnswers = new Array(15).fill(null);
+
+function buildTest() {
+  testBuilt = true;
+  const c = document.getElementById('test-questions');
+  c.innerHTML = testQuestions.map((q, i) => `
+    <div class="test-q" id="tq-${i}">
+      <div class="test-q-text">
+        <span class="test-q-num">${i+1}</span>
+        <span>${q.q}</span>
+      </div>
+      <div class="test-opts">
+        ${q.opts.map((o, oi) => `
+          <button class="test-opt" id="topt-${i}-${oi}" onclick="selectTestAnswer(${i},${oi})">
+            ${String.fromCharCode(65+oi)}. ${o}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+  updateProgress();
+}
+
+function selectTestAnswer(qi, oi) {
+  testAnswers[qi] = oi;
+  document.querySelectorAll(`#tq-${qi} .test-opt`).forEach((o, idx) => {
+    o.style.background = idx === oi ? 'var(--teal-light)' : '';
+    o.style.borderColor = idx === oi ? 'var(--teal)' : '';
+    o.style.color = idx === oi ? 'var(--teal-dark)' : '';
+    o.style.fontWeight = idx === oi ? '800' : '';
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = testAnswers.filter(a => a !== null).length;
+  document.getElementById('test-progress').style.width = `${(answered / 15) * 100}%`;
+}
+
+function submitTest() {
+  const unanswered = testAnswers.filter(a => a === null).length;
+  if (unanswered > 0 && !confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) return;
+
+  let score = 0;
+  testQuestions.forEach((q, i) => {
+    const given = testAnswers[i];
+    const opts = document.querySelectorAll(`#tq-${i} .test-opt`);
+    opts.forEach(o => { o.disabled = true; o.style.background = ''; o.style.borderColor = ''; o.style.color = ''; });
+    opts[q.correct].classList.add('correct');
+    if (given !== null && given !== q.correct) {
+      opts[given].classList.add('wrong');
+      document.getElementById(`tq-${i}`).classList.add('answered-wrong');
+    } else if (given === q.correct) {
+      score++;
+      document.getElementById(`tq-${i}`).classList.add('answered-correct');
+    }
+  });
+
+  document.getElementById('test-progress').style.width = '100%';
+  document.getElementById('submit-btn').style.display = 'none';
+  showResults(score);
+}
+
+function showResults(score) {
+  const pct = Math.round((score / 15) * 100);
+  let emoji, msg, sub, color;
+  if (pct === 100) { emoji = '🏆'; msg = 'Perfect score!'; sub = "Incredible! You know all object pronouns perfectly!"; color = '#16a34a'; }
+  else if (pct >= 80) { emoji = '🌟'; msg = 'Excellent!'; sub = 'You have a strong understanding of object pronouns!'; color = '#0d9488'; }
+  else if (pct >= 60) { emoji = '👍'; msg = 'Good job!'; sub = 'You know the basics! Review the sections you missed.'; color = '#ca8a04'; }
+  else if (pct >= 40) { emoji = '💪'; msg = 'Keep going!'; sub = "You're making progress. Go back and review the examples."; color = '#ea580c'; }
+  else { emoji = '📚'; msg = 'More practice needed!'; sub = 'No problem! Read the lessons again and try once more.'; color = '#dc2626'; }
+
+  const res = document.getElementById('test-results');
+  res.style.display = 'block';
+  res.innerHTML = `
+    <div class="results-box" style="background:${color}10;border:3px solid ${color}30;">
+      <div class="score-circle" style="border-color:${color};color:${color};">
+        <span class="num">${score}</span>
+        <span class="denom">/ 15</span>
+      </div>
+      <div class="score-msg" style="color:${color};">${emoji} ${msg}</div>
+      <div class="score-sub">${sub}</div>
+      <div style="font-size:15px;font-weight:800;color:${color};margin-bottom:24px;">${pct}% Correct</div>
+      <button class="results-btn" onclick="retakeTest()">🔄 Try Again</button>
+      &nbsp;&nbsp;
+      <button class="results-btn" style="background:#4b5563;" onclick="showSection('what')">📖 Review Lessons</button>
+    </div>
+  `;
+  res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function retakeTest() {
+  testAnswers = new Array(15).fill(null);
+  testBuilt = false;
+  document.getElementById('test-results').style.display = 'none';
+  document.getElementById('submit-btn').style.display = 'inline-block';
+  buildTest();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
